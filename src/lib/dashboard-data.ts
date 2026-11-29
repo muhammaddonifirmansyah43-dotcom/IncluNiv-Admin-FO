@@ -1,4 +1,13 @@
-import type { ChartSeries, Period, PermissionRequest } from "@/types/dashboard";
+import {
+  getAuthToken,
+} from "./auth";
+
+import type {
+  ChartSeries,
+  Period,
+  PermissionRequest,
+  DashboardSummary,
+} from "@/types/dashboard";
 
 export const periods: Period[] = ["Mingguan", "Bulanan", "Semester"];
 
@@ -33,3 +42,40 @@ export const volunteerStats = [
   { label: "Jadwal Hari Ini", value: "7", detail: "Terjadwal" },
   { label: "Tanpa Jadwal", value: "13", detail: "Volunteer" },
 ];
+
+
+
+export async function getDashboardSummary(): Promise<DashboardSummary> {
+  const API_URL = process.env.NEXT_PUBLIC_API_URL;
+  const token = getAuthToken();
+
+  if (!API_URL) {
+    throw new Error("Alamat Backend belum dikonfigurasi.");
+  }
+
+  if (!token) {
+    throw new Error("Token Admin tidak ditemukan. Silakan login kembali.");
+  }
+
+  const response = await fetch(
+    `${API_URL}/api/dashboard/summary`,
+    {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      cache: "no-store",
+    }
+  );
+
+  const result = await response.json();
+
+  if (!response.ok || !result.success || !result.data) {
+    throw new Error(
+      result.message || "Gagal mengambil statistik Dashboard."
+    );
+  }
+
+  return result.data as DashboardSummary;
+}
