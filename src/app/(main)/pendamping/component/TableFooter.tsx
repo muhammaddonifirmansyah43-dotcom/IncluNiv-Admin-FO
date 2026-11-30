@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -13,7 +13,6 @@ type Props = {
 };
 
 export default function TableFooter({
-  shown,
   total,
   startItem,
   endItem,

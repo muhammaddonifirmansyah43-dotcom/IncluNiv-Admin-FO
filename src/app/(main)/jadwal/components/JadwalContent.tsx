@@ -80,7 +80,7 @@ export default function JadwalContent() {
   const [status, setStatus] = useState<FilterStatus>("Semua");
 
   // Tanggal tampilan awal mengikuti hari ini.
-  const [tanggal, setTanggal] = useState("");
+  const [tanggal, setTanggal] = useState(getTodayString);
 
   // Menandai apakah Admin memilih tanggal secara manual.
   const [tanggalDipilih, setTanggalDipilih] = useState(false);
@@ -90,11 +90,6 @@ export default function JadwalContent() {
   const [dataJadwal, setDataJadwal] = useState<Jadwal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  // Mengatur tanggal awal sesuai tanggal lokal komputer Admin.
-  useEffect(() => {
-    setTanggal(getTodayString());
-  }, []);
 
   // Menerapkan tanggal yang dipilih melalui kalender.
   const handleTanggalApply = (value: string) => {
@@ -182,6 +177,8 @@ export default function JadwalContent() {
     const keyword = params.get("q");
 
     if (keyword) {
+      // URL query disinkronkan ke state saat halaman dibuka.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch(keyword);
       setGlobalSearch(true);
     }

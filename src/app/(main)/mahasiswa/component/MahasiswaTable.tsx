@@ -1,4 +1,4 @@
-﻿
+
 import MahasiswaRow from "./MahasiswaRow";
 import type { Mahasiswa, SortDirection } from "./types";
 
@@ -14,7 +14,6 @@ const thBase = "px-5 py-4 text-sm font-semibold text-[#17365f]";
 
 export default function MahasiswaTable({
   data,
-  sort,
   onToggleSort,
   onView,
   onDelete,

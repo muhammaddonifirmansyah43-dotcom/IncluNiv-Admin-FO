@@ -94,6 +94,21 @@ export default function PengajuanList() {
     };
   }, []);
 
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  const handleDateFilterChange = (value: DateFilterValue) => {
+    setDateFilter(value);
+    setCurrentPage(1);
+  };
+
+  const handleStatusFilterChange = (value: StatusFilterValue) => {
+    setStatusFilter(value);
+    setCurrentPage(1);
+  };
+
   const filtered = useMemo(() => {
     const query = search.trim().toLowerCase();
 
@@ -157,10 +172,6 @@ export default function PengajuanList() {
     });
   }, [items, search, dateFilter, statusFilter]);
 
-  // Kembalikan ke halaman pertama ketika pencarian atau filter berubah.
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, dateFilter, statusFilter]);
 
   // Hitung jumlah halaman.
   const pageCount = Math.max(
@@ -168,12 +179,6 @@ export default function PengajuanList() {
     Math.ceil(filtered.length / ROWS_PER_PAGE)
   );
 
-  // Sesuaikan halaman jika jumlah data berkurang.
-  useEffect(() => {
-    if (currentPage > pageCount) {
-      setCurrentPage(pageCount);
-    }
-  }, [currentPage, pageCount]);
 
   // Ambil maksimal 10 data untuk halaman aktif.
   const startIndex = (currentPage - 1) * ROWS_PER_PAGE;
@@ -194,11 +199,11 @@ export default function PengajuanList() {
     <div className="space-y-4">
       <PengajuanToolbar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={handleSearchChange}
         dateFilter={dateFilter}
-        onDateFilterChange={setDateFilter}
+        onDateFilterChange={handleDateFilterChange}
         statusFilter={statusFilter}
-        onStatusFilterChange={setStatusFilter}
+        onStatusFilterChange={handleStatusFilterChange}
       />
 
       <div className="overflow-hidden rounded-xl border border-[#E2EBF8] bg-white shadow-[0_4px_14px_rgba(31,71,130,0.07)]">

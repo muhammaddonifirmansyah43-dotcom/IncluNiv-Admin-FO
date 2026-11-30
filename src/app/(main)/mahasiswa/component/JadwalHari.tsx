@@ -1,5 +1,4 @@
 
-import { BookOpen } from "lucide-react";
 import MatkulCard from "./MatkulCard";
 import type { JadwalHari as JadwalHariType } from "./types";
 

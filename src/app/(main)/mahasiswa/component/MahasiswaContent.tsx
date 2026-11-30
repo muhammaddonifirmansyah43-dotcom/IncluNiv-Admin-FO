@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -63,6 +63,8 @@ export default function MahasiswaContent() {
     const keyword = params.get("q");
 
     if (keyword) {
+      // Sinkronisasi kata kunci dari URL saat halaman pertama kali dibuka.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch(keyword);
     }
   }, []);
@@ -75,13 +77,36 @@ export default function MahasiswaContent() {
     [data]
   );
 
-  const toggleSort = () =>
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  const handleDisabilityChange = (value: string) => {
+    setDisability(value);
+    setCurrentPage(1);
+  };
+
+  const handleFacultyChange = (value: string) => {
+    setFaculty(value);
+    setCurrentPage(1);
+  };
+
+  const handleLimitChange = (value: number) => {
+    setLimit(value);
+    setCurrentPage(1);
+  };
+
+  const toggleSort = () => {
     setSort(sort === null ? "asc" : sort === "asc" ? "desc" : null);
+    setCurrentPage(1);
+  };
 
   const confirmDelete = () => {
     if (!deleteTarget) return;
 
     setData((prev) => prev.filter((row) => row.id !== deleteTarget.id));
+    setCurrentPage(1);
     setDeleteTarget(null);
   };
 
@@ -124,16 +149,6 @@ export default function MahasiswaContent() {
 
   const pageCount = Math.max(1, Math.ceil(selectedTotal / rowsPerPage));
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, disability, faculty, limit, sort]);
-
-  useEffect(() => {
-    if (currentPage > pageCount) {
-      setCurrentPage(pageCount);
-    }
-  }, [currentPage, pageCount]);
-
   const startIndex = (currentPage - 1) * rowsPerPage;
   const startItem = selectedTotal === 0 ? 0 : startIndex + 1;
   const endItem = Math.min(startIndex + rowsPerPage, selectedTotal);
@@ -146,16 +161,16 @@ export default function MahasiswaContent() {
     <div className="space-y-6">
       <MahasiswaToolbar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={handleSearchChange}
         disability={disability}
         disabilityOptions={disabilityOptions}
-        onDisabilityChange={setDisability}
+        onDisabilityChange={handleDisabilityChange}
         faculty={faculty}
         facultyOptions={facultyOptions}
-        onFacultyChange={setFaculty}
+        onFacultyChange={handleFacultyChange}
         limit={limit}
         limitOptions={limitOptions}
-        onLimitChange={setLimit}
+        onLimitChange={handleLimitChange}
       />
 
       <div className="overflow-hidden rounded-2xl border border-[#DCE6F2] bg-white shadow-sm">

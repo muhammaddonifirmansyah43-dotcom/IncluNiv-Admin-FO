@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -14,7 +14,6 @@ interface TableFooterProps {
 }
 
 export default function TableFooter({
-  shown,
   total,
   startItem,
   endItem,

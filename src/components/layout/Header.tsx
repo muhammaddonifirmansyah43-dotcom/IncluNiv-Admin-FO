@@ -77,7 +77,7 @@ export default function Header() {
             onKeyDown={handleKeyDown}
             placeholder="Cari mahasiswa, pendamping, jadwal..."
             aria-label="Cari mahasiswa, pendamping, atau jadwal"
-            aria-expanded={isOpen}
+
             className="min-w-0 flex-1 bg-transparent text-sm font-medium text-white outline-none placeholder:text-blue-100"
           />
         </label>

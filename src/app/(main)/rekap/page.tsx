@@ -73,11 +73,23 @@ export default function RekapVolunteerPage() {
     setSemester(value);
     setMonth(semesterMonths[value][0].value);
     setWeek(0);
+    setCurrentPage(1);
   }
 
   function handleMonthChange(value: number) {
     setMonth(value);
     setWeek(0);
+    setCurrentPage(1);
+  }
+
+  function handleSearchChange(value: string) {
+    setSearch(value);
+    setCurrentPage(1);
+  }
+
+  function handleWeekChange(value: RecapWeek) {
+    setWeek(value);
+    setCurrentPage(1);
   }
 
   // Ambil data berdasarkan filter periode.
@@ -123,10 +135,6 @@ export default function RekapVolunteerPage() {
     };
   }, [reload, semester, month, week]);
 
-  // Kembalikan ke halaman pertama ketika pencarian atau filter berubah.
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, semester, month, week]);
 
   // Filter data berdasarkan nama volunteer atau NIM.
   const filteredData = useMemo(() => {
@@ -146,12 +154,6 @@ export default function RekapVolunteerPage() {
     Math.ceil(filteredData.length / rowsPerPage)
   );
 
-  // Pastikan halaman aktif tidak melebihi jumlah halaman.
-  useEffect(() => {
-    if (currentPage > pageCount) {
-      setCurrentPage(pageCount);
-    }
-  }, [currentPage, pageCount]);
 
   // Tentukan data yang ditampilkan pada halaman aktif.
   const startIndex = (currentPage - 1) * rowsPerPage;
@@ -208,13 +210,13 @@ export default function RekapVolunteerPage() {
 
       <RekapFilter
         search={search}
-        setSearch={setSearch}
+        setSearch={handleSearchChange}
         semester={semester}
         setSemester={handleSemesterChange}
         month={month}
         setMonth={handleMonthChange}
         week={week}
-        setWeek={setWeek}
+        setWeek={handleWeekChange}
         months={monthOptions}
         weeks={weekOptions}
       />
