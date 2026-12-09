@@ -66,3 +66,133 @@ select {
   display: none !important;
   background: transparent !important;
 }
+
+
+/* =========================================
+   INCLUNIV - FIX 404 NO SCROLL
+========================================= */
+
+/* Reset halaman */
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Halaman 404 */
+.notfound-page {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+
+  padding: 20px 24px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Wrapper */
+.notfound-wrapper {
+  width: 100%;
+  max-width: 1210px;
+  height: 100%;
+  max-height: 760px;
+
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+/* Brand */
+.notfound-brand {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+/* Card */
+.notfound-card {
+  width: 100%;
+  min-height: 0;
+  flex-shrink: 1;
+
+  overflow: hidden;
+}
+
+/* Footer */
+.notfound-footer {
+  flex-shrink: 0;
+  margin: 0 !important;
+}
+
+/* Dekorasi */
+.notfound-decoration {
+  pointer-events: none;
+}
+
+/* Laptop dengan layar pendek */
+@media (max-height: 800px) {
+  .notfound-page {
+    padding: 12px 24px;
+  }
+
+  .notfound-wrapper {
+    gap: 12px;
+    max-height: 680px;
+  }
+
+  .notfound-card {
+    min-height: 0;
+  }
+}
+
+/* Tablet dan HP */
+@media (max-width: 768px) {
+  .notfound-page {
+    padding: 12px;
+  }
+
+  .notfound-wrapper {
+    gap: 12px;
+  }
+
+  .notfound-card {
+    overflow: hidden;
+  }
+
+  .notfound-footer {
+    font-size: 11px;
+  }
+}
+
+/* Layar sangat pendek */
+@media (max-height: 600px) {
+  .notfound-wrapper {
+    gap: 6px;
+  }
+
+  .notfound-brand {
+    display: none;
+  }
+
+  .notfound-footer {
+    display: none;
+  }
+}
