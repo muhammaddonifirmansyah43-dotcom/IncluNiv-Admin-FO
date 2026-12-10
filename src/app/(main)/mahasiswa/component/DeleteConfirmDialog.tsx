@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useId } from "react";
@@ -8,6 +9,7 @@ import Modal from "./Modal";
 interface DeleteConfirmDialogProps {
   open: boolean;
   nama: string;
+  jenis: "Mahasiswa" | "Pendamping";
   onCancel: () => void;
   onConfirm: () => void;
 }
@@ -15,6 +17,7 @@ interface DeleteConfirmDialogProps {
 export default function DeleteConfirmDialog({
   open,
   nama,
+  jenis,
   onCancel,
   onConfirm,
 }: DeleteConfirmDialogProps) {
@@ -33,7 +36,7 @@ export default function DeleteConfirmDialog({
       </div>
 
       <h2 id={titleId} className="text-lg font-bold text-[#0F2D5B]">
-        Hapus Data Mahasiswa?
+        Hapus Data {jenis}?
       </h2>
 
       <p
@@ -41,8 +44,8 @@ export default function DeleteConfirmDialog({
         className="mt-2 text-sm leading-relaxed text-gray-500"
       >
         Apakah Anda yakin ingin menghapus data{" "}
-        <span className="font-semibold text-[#0F2D5B]">{nama}</span>? Data yang
-        telah dihapus tidak dapat dikembalikan.
+        <span className="font-semibold text-[#0F2D5B]">{nama}</span>?
+        Data yang telah dihapus tidak dapat dikembalikan.
       </p>
 
       <div className="mt-6 grid grid-cols-2 gap-3">

@@ -9,47 +9,29 @@ import MahasiswaTable from "./MahasiswaTable";
 import TableFooter from "./TableFooter";
 import DeleteConfirmDialog from "./DeleteConfirmDialog";
 import type { Mahasiswa, SortDirection } from "./types";
+import {
+  getAdminStudents,
+  deleteAdminStudent,
+} from "@/lib/admin-data-api";
 
-const initialData: Mahasiswa[] = [
-  { id: "253140707000065", nama: "Ahmad Macheda", nim: "253140707000065", fakultas: "Fakultas Vokasi", disability: "Tuna Daksa" },
-  { id: "253140707000066", nama: "Nadia Putri Maharani", nim: "253140707000066", fakultas: "Fakultas Ilmu Komputer", disability: "Tuna Netra" },
-  { id: "253140707000067", nama: "Rafi Alfarizi", nim: "253140707000067", fakultas: "Fakultas Teknik", disability: "Tuna Rungu" },
-  { id: "253140707000068", nama: "Siti Aisyah Ramadhani", nim: "253140707000068", fakultas: "Fakultas Ekonomi dan Bisnis", disability: "Tuna Daksa" },
-  { id: "253140707000069", nama: "Muhammad Farhan", nim: "253140707000069", fakultas: "Fakultas Ilmu Administrasi", disability: "Tuna Netra" },
-  { id: "253140707000070", nama: "Dinda Safitri", nim: "253140707000070", fakultas: "Fakultas Hukum", disability: "Tuna Rungu" },
-  { id: "253140707000071", nama: "Reza Maulana", nim: "253140707000071", fakultas: "Fakultas Peternakan", disability: "Tuna Daksa" },
-  { id: "253140707000072", nama: "Nabila Zahra", nim: "253140707000072", fakultas: "Fakultas Kedokteran", disability: "Tuna Netra" },
-  { id: "253140707000073", nama: "Aditya Prakoso", nim: "253140707000073", fakultas: "Fakultas MIPA", disability: "Tuna Rungu" },
-  { id: "253140707000074", nama: "Intan Permatasari", nim: "253140707000074", fakultas: "Fakultas Ilmu Budaya", disability: "Tuna Daksa" },
-  { id: "253140707000075", nama: "Bagas Saputra", nim: "253140707000075", fakultas: "Fakultas Vokasi", disability: "Tuna Netra" },
-  { id: "253140707000076", nama: "Citra Lestari", nim: "253140707000076", fakultas: "Fakultas Ilmu Komputer", disability: "Tuna Rungu" },
-  { id: "253140707000077", nama: "Dimas Arya Putra", nim: "253140707000077", fakultas: "Fakultas Teknik", disability: "Tuna Daksa" },
-  { id: "253140707000078", nama: "Putri Amelia", nim: "253140707000078", fakultas: "Fakultas Ekonomi dan Bisnis", disability: "Tuna Netra" },
-  { id: "253140707000079", nama: "Rangga Firmansyah", nim: "253140707000079", fakultas: "Fakultas Ilmu Administrasi", disability: "Tuna Rungu" },
-  { id: "253140707000080", nama: "Aulia Rahmawati", nim: "253140707000080", fakultas: "Fakultas Hukum", disability: "Tuna Daksa" },
-  { id: "253140707000081", nama: "Fikri Ramadhan", nim: "253140707000081", fakultas: "Fakultas Peternakan", disability: "Tuna Netra" },
-  { id: "253140707000082", nama: "Laras Puspita", nim: "253140707000082", fakultas: "Fakultas Kedokteran", disability: "Tuna Rungu" },
-  { id: "253140707000083", nama: "Yoga Pratama", nim: "253140707000083", fakultas: "Fakultas MIPA", disability: "Tuna Daksa" },
-  { id: "253140707000084", nama: "Maya Anggraini", nim: "253140707000084", fakultas: "Fakultas Ilmu Budaya", disability: "Tuna Netra" },
-  { id: "253140707000085", nama: "Andika Wijaya", nim: "253140707000085", fakultas: "Fakultas Vokasi", disability: "Tuna Rungu" },
-  { id: "253140707000086", nama: "Vina Oktaviani", nim: "253140707000086", fakultas: "Fakultas Ilmu Komputer", disability: "Tuna Daksa" },
-  { id: "253140707000087", nama: "Rizal Maulana", nim: "253140707000087", fakultas: "Fakultas Teknik", disability: "Tuna Netra" },
-  { id: "253140707000088", nama: "Nanda Aprilia", nim: "253140707000088", fakultas: "Fakultas Ekonomi dan Bisnis", disability: "Tuna Rungu" },
-  { id: "253140707000089", nama: "Gilang Ramadhan", nim: "253140707000089", fakultas: "Fakultas Ilmu Administrasi", disability: "Tuna Daksa" },
-  { id: "253140707000090", nama: "Tiara Maharani", nim: "253140707000090", fakultas: "Fakultas Hukum", disability: "Tuna Netra" },
-  { id: "253140707000091", nama: "Arif Setiawan", nim: "253140707000091", fakultas: "Fakultas Peternakan", disability: "Tuna Rungu" },
-  { id: "253140707000092", nama: "Bella Novitasari", nim: "253140707000092", fakultas: "Fakultas Kedokteran", disability: "Tuna Daksa" },
-  { id: "253140707000093", nama: "Daffa Kurniawan", nim: "253140707000093", fakultas: "Fakultas MIPA", disability: "Tuna Netra" },
-  { id: "253140707000094", nama: "Salma Nur Azizah", nim: "253140707000094", fakultas: "Fakultas Ilmu Budaya", disability: "Tuna Rungu" },
+const disabilityOptions = [
+  "Semua",
+  "Tuna Daksa",
+  "Tuna Netra",
+  "Tuna Rungu",
 ];
 
-const disabilityOptions = ["Semua", "Tuna Daksa", "Tuna Netra", "Tuna Rungu"];
 const limitOptions = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
 
 export default function MahasiswaContent() {
   const router = useRouter();
 
-  const [data, setData] = useState<Mahasiswa[]>(initialData);
+  const [data, setData] = useState<Mahasiswa[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState("");
+  const [deleteError, setDeleteError] = useState("");
+
   const [search, setSearch] = useState("");
   const [disability, setDisability] = useState("Semua");
   const [faculty, setFaculty] = useState("Semua Fakultas");
@@ -67,6 +49,43 @@ export default function MahasiswaContent() {
     }
   }, []);
 
+  // Mengambil data mahasiswa dari backend.
+  useEffect(() => {
+    let active = true;
+
+    async function fetchStudents() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const students = await getAdminStudents();
+
+        if (active) {
+          setData(students);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Gagal mengambil data mahasiswa."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    fetchStudents();
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Pilihan filter fakultas.
   const facultyOptions = useMemo(
     () => [
       "Semua Fakultas",
@@ -75,16 +94,43 @@ export default function MahasiswaContent() {
     [data]
   );
 
+  // Pengurutan berdasarkan jenis disabilitas.
   const toggleSort = () =>
     setSort(sort === null ? "asc" : sort === "asc" ? "desc" : null);
 
-  const confirmDelete = () => {
-    if (!deleteTarget) return;
+  // Menghapus mahasiswa melalui backend.
+  const confirmDelete = async () => {
+    if (!deleteTarget || deleting) return;
 
-    setData((prev) => prev.filter((row) => row.id !== deleteTarget.id));
-    setDeleteTarget(null);
+    try {
+      setDeleting(true);
+      setDeleteError("");
+
+      const studentId = Number(deleteTarget.id);
+
+      if (!Number.isInteger(studentId) || studentId <= 0) {
+        throw new Error("ID mahasiswa tidak valid.");
+      }
+
+      await deleteAdminStudent(studentId);
+
+      setData((prev) =>
+        prev.filter((item) => item.id !== deleteTarget.id)
+      );
+
+      setDeleteTarget(null);
+    } catch (err) {
+      setDeleteError(
+        err instanceof Error
+          ? err.message
+          : "Gagal menghapus data mahasiswa."
+      );
+    } finally {
+      setDeleting(false);
+    }
   };
 
+  // Pencarian dan filter data.
   const filtered = useMemo(() => {
     const keyword = search.toLowerCase().trim();
 
@@ -114,8 +160,7 @@ export default function MahasiswaContent() {
     return result;
   }, [data, search, disability, faculty, sort]);
 
-  // Kondisi awal: seluruh data ditampilkan dengan pagination 10 data per halaman.
-  // Jika admin memilih jumlah data, seluruh jumlah pilihan ditampilkan sekaligus.
+  // Pagination.
   const selectedTotal =
     limit === 0 ? filtered.length : Math.min(filtered.length, limit);
 
@@ -142,6 +187,29 @@ export default function MahasiswaContent() {
     .slice(0, selectedTotal)
     .slice(startIndex, startIndex + rowsPerPage);
 
+  if (loading) {
+    return (
+      <div className="rounded-2xl border border-[#DCE6F2] bg-white p-8 text-center">
+        Memuat data mahasiswa...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="rounded-2xl border border-red-200 bg-white p-8 text-center">
+        <p className="text-red-600">{error}</p>
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="mt-4 rounded-lg bg-[#173F70] px-4 py-2 text-white"
+        >
+          Coba Lagi
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-6">
       <MahasiswaToolbar
@@ -158,14 +226,24 @@ export default function MahasiswaContent() {
         onLimitChange={setLimit}
       />
 
+      {deleteError && (
+        <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+          {deleteError}
+        </div>
+      )}
+
       <div className="overflow-hidden rounded-2xl border border-[#DCE6F2] bg-white shadow-sm">
         <MahasiswaTable
           data={visible}
           sort={sort}
           onToggleSort={toggleSort}
           onView={(id) => router.push(`/mahasiswa/${id}`)}
-          onDelete={setDeleteTarget}
+          onDelete={(student) => {
+            setDeleteError("");
+            setDeleteTarget(student);
+          }}
         />
+
         <TableFooter
           shown={visible.length}
           total={selectedTotal}
@@ -177,10 +255,17 @@ export default function MahasiswaContent() {
         />
       </div>
 
+      {/* Pop-up konfirmasi khusus halaman Mahasiswa */}
       <DeleteConfirmDialog
         open={deleteTarget !== null}
         nama={deleteTarget?.nama ?? ""}
-        onCancel={() => setDeleteTarget(null)}
+        jenis="Mahasiswa"
+        onCancel={() => {
+          if (!deleting) {
+            setDeleteTarget(null);
+            setDeleteError("");
+          }
+        }}
         onConfirm={confirmDelete}
       />
     </div>

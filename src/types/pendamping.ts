@@ -1,5 +1,6 @@
-export type Pendamping = {
+﻿export type Pendamping = {
   id: string;
+  userId?: number;
   nama: string;
   nim: string;
   fakultas: string;
@@ -23,5 +24,6 @@ export type PendampingDetail = Pendamping & {
   email: string;
   whatsapp: string;
   keahlian: string;
+  photoUrl: string | null;
   jadwal: ScheduleDay[];
 };
