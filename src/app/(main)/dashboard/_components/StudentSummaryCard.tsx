@@ -23,9 +23,7 @@ export default function StudentSummaryCard({ summary, isDemo }: Props) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#3B82F6]" />
           <PanelHeading>Data Mahasiswa Difabel</PanelHeading>
         </div>
-        <span className="rounded-full bg-blue-50 px-2 py-1 text-xs font-semibold text-[#3B82F6]">
-          {isDemo ? "Data Demo" : "Data Aktual"}
-        </span>
+        
       </div>
 
       <div className="flex items-baseline gap-2">
@@ -34,10 +32,6 @@ export default function StudentSummaryCard({ summary, isDemo }: Props) {
         </p>
         <p className="text-sm text-slate-500">Mahasiswa Difabel</p>
       </div>
-
-      <span className="mt-3 inline-block rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#3B82F6]">
-        {isDemo ? "Data cadangan" : "Berdasarkan database"}
-      </span>
 
       <div className="mt-4 grid grid-cols-3 gap-2">
         {stats.map(({ label, value }) => (
@@ -48,7 +42,10 @@ export default function StudentSummaryCard({ summary, isDemo }: Props) {
         ))}
       </div>
 
-      <PanelFooter actionLabel="Lihat Data Mahasiswa" href="/mahasiswa" note={isDemo ? "Data Demo" : "Data dari MySQL"} />
+     <PanelFooter
+  actionLabel="Lihat Data Mahasiswa"
+  href="/mahasiswa"
+/>
     </DashboardPanel>
   );
 }

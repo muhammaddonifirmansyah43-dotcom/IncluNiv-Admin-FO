@@ -1,16 +1,18 @@
 
-import Link from "next/link";
+"use client";
 
 export default function NotFoundPage() {
+  const handleGoBack = () => {
+    window.history.back();
+  };
+
   return (
     <main className="notfound-page">
       <div className="notfound-decoration decoration-one" />
       <div className="notfound-decoration decoration-two" />
 
       <div className="notfound-wrapper">
-
         <section className="notfound-card">
-
           <div className="notfound-visual">
             <div className="notfound-visual-glow" />
 
@@ -32,7 +34,6 @@ export default function NotFoundPage() {
           </div>
 
           <div className="notfound-information">
-
             <span className="notfound-status">
               <span className="status-dot" />
               ERROR 404
@@ -55,13 +56,17 @@ export default function NotFoundPage() {
             <p className="notfound-hint">
               <span>💡</span>
               Periksa kembali alamat URL atau kembali
-              ke halaman utama IncluNiv.
+              ke halaman sebelumnya.
             </p>
 
-            <Link href="/" className="notfound-button">
-              <span>Kembali ke Beranda</span>
-            </Link>
-
+            <button
+              type="button"
+              onClick={handleGoBack}
+              className="notfound-button"
+            >
+              <span>Kembali ke Halaman Sebelumnya</span>
+              <span className="button-arrow"></span>
+            </button>
           </div>
         </section>
 
@@ -69,7 +74,6 @@ export default function NotFoundPage() {
           <span>© IncluNiv</span>
           <span>Inclusive Learning for Everyone</span>
         </footer>
-
       </div>
     </main>
   );
