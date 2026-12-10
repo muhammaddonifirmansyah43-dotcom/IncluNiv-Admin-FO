@@ -1,11 +1,17 @@
 
+"use client";
+
+import { useEffect, useState } from "react";
 import {
   User,
   Accessibility,
   Mail,
   Phone,
   MessageCircle,
+  LoaderCircle,
 } from "lucide-react";
+import { getAdminStudentDetail } from "@/lib/admin-data-api";
+import type { AdminStudent } from "@/lib/admin-data-api";
 
 function InfoItem({
   label,
@@ -27,7 +33,82 @@ function InfoItem({
   );
 }
 
-export default function DataDiri() {
+type Props = {
+  studentId: number;
+};
+
+export default function DataDiri({ studentId }: Props) {
+  const [student, setStudent] = useState<AdminStudent | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function fetchStudentDetail() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getAdminStudentDetail(studentId);
+
+        if (active) {
+          setStudent(data);
+        }
+      } catch (err) {
+        if (active) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Gagal mengambil data mahasiswa."
+          );
+        }
+      } finally {
+        if (active) {
+          setLoading(false);
+        }
+      }
+    }
+
+    if (studentId) {
+      fetchStudentDetail();
+    }
+
+    return () => {
+      active = false;
+    };
+  }, [studentId]);
+
+  if (loading) {
+    return (
+      <section className="rounded-2xl border border-[#DCE6F2] bg-white p-10 text-center shadow-sm">
+        <LoaderCircle
+          size={28}
+          className="mx-auto mb-3 animate-spin text-[#3B82F6]"
+        />
+        <p className="text-sm text-slate-500">
+          Memuat data mahasiswa...
+        </p>
+      </section>
+    );
+  }
+
+  if (error || !student) {
+    return (
+      <section className="rounded-2xl border border-[#DCE6F2] bg-white p-10 text-center shadow-sm">
+        <p className="font-semibold text-red-600">
+          Gagal memuat data mahasiswa
+        </p>
+        <p className="mt-2 text-sm text-slate-500">
+          {error || "Data mahasiswa tidak ditemukan."}
+        </p>
+      </section>
+    );
+  }
+
+  const phoneNumber = student.phoneNumber || "";
+  const whatsappNumber = phoneNumber.replace(/\D/g, "").replace(/^0/, "62");
+
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:items-start">
       {/* Informasi Profil Akademik */}
@@ -50,34 +131,33 @@ export default function DataDiri() {
         <div className="mt-5 space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <InfoItem label="Nama Lengkap">
-              Ahmad Macheda
+              {student.fullName || "-"}
             </InfoItem>
 
             <InfoItem label="Nomor Induk Mahasiswa">
-              25314707000065
+              {student.studentCode || "-"}
             </InfoItem>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <InfoItem label="Program Studi">
-              Teknologi Informasi
-            </InfoItem>
-
-            <InfoItem label="Fakultas">
-              Fakultas Vokasi
-            </InfoItem>
-          </div>
+          {/* Program Studi dan Fakultas digabung */}
+          <InfoItem label="Fakultas / Program Studi">
+            {student.department || "-"}
+          </InfoItem>
 
           <InfoItem label="Jenis Disabilitas">
-            <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
-              Tuna Daksa (Mobilitas Bawah)
-            </span>
+            {student.disabilityType ? (
+              <span className="inline-flex rounded-full bg-orange-50 px-3 py-1 text-xs font-medium text-orange-600">
+                {student.disabilityType}
+              </span>
+            ) : (
+              "-"
+            )}
           </InfoItem>
 
           <InfoItem label="Email">
             <span className="inline-flex items-center gap-2 text-[#3478C8]">
               <Mail size={15} aria-hidden="true" />
-              ahmad.macheda@student.univ.ac.id
+              {student.email || "-"}
             </span>
           </InfoItem>
 
@@ -91,18 +171,20 @@ export default function DataDiri() {
                 <span className="flex h-8 w-8 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                   <Phone size={15} aria-hidden="true" />
                 </span>
-                +62 812-3456-7890
+                {phoneNumber || "-"}
               </span>
 
-              <a
-                href="https://wa.me/6281234567890"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex h-9 self-center items-center gap-2 rounded-lg bg-[#DDF5E7] px-3 text-xs font-medium text-[#16834A] transition hover:bg-[#CBEED9] outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2"
-              >
-                <MessageCircle size={15} aria-hidden="true" />
-                Hubungi via WhatsApp
-              </a>
+              {whatsappNumber && (
+                <a
+                  href={`https://wa.me/${whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 self-center items-center gap-2 rounded-lg bg-[#DDF5E7] px-3 text-xs font-medium text-[#16834A] transition hover:bg-[#CBEED9] outline-none focus-visible:ring-2 focus-visible:ring-emerald-300 focus-visible:ring-offset-2"
+                >
+                  <MessageCircle size={15} aria-hidden="true" />
+                  Hubungi via WhatsApp
+                </a>
+              )}
             </div>
           </div>
         </div>
@@ -131,10 +213,7 @@ export default function DataDiri() {
           </p>
 
           <p className="mt-2 break-words text-sm leading-relaxed text-slate-600">
-            Membutuhkan bantuan mobilitas saat berpindah antar
-            ruang kelas kuliah, akses ramp atau gedung, serta
-            pendampingan untuk aksesibilitas laboratorium komputer
-            dan fasilitas kampus utama.
+            {student.supportNeeds || "Belum ada informasi kebutuhan pendampingan."}
           </p>
         </div>
       </section>
