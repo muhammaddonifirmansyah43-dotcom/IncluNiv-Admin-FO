@@ -13,3 +13,18 @@ export type PermissionRequest = {
   status: string;
   tone: RequestTone;
 };
+
+// DATA STATISTIK DASHBOARD DARI BACKEND
+export type DisabilityBreakdown = {
+  disabilityType: string;
+  total: number;
+};
+
+export type DashboardSummary = {
+  totalStudents: number;
+  totalMentors: number;
+  totalAssignments: number;
+  pendingPermissions: number;
+  totalCompletedHours: number;
+  disabilityBreakdown: DisabilityBreakdown[];
+};
