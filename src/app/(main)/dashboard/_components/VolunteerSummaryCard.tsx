@@ -23,9 +23,7 @@ export default function VolunteerSummaryCard({ summary, isDemo }: Props) {
           <span className="h-2.5 w-2.5 rounded-full bg-orange-400" />
           <PanelHeading>Data Pendamping Terdaftar</PanelHeading>
         </div>
-        <span className="rounded-full bg-blue-50 px-2 py-1 text-xs font-semibold text-[#3B82F6]">
-          {isDemo ? "Data Demo" : "Data Aktual"}
-        </span>
+  
       </div>
 
       <div className="flex items-baseline gap-2">
@@ -33,12 +31,6 @@ export default function VolunteerSummaryCard({ summary, isDemo }: Props) {
           {(summary?.totalMentors ?? 20).toLocaleString("id-ID")}
         </p>
         <p className="text-sm text-slate-500">Total Pendamping</p>
-      </div>
-
-      <div className="mt-3">
-        <span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-[#3B82F6]">
-          {isDemo ? "Data cadangan" : "Data dari MySQL"}
-        </span>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -52,7 +44,10 @@ export default function VolunteerSummaryCard({ summary, isDemo }: Props) {
         ))}
       </div>
 
-      <PanelFooter actionLabel="Lihat Data Pendamping" href="/pendamping" note={isDemo ? "Data Demo" : "Data dari MySQL"} />
+      <PanelFooter
+  actionLabel="Lihat Data Pendamping"
+  href="/pendamping"
+/>
     </DashboardPanel>
   );
 }

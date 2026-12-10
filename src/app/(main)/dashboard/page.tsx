@@ -64,14 +64,13 @@ export default function DashboardPage() {
   const [selectedMonth, setSelectedMonth] =
     useState(getCurrentWibMonth);
 
-  const {
-    chart,
-    calendar,
-    permissions,
-    mentors,
-    loading,
-    errors,
-  } = useDashboardData(period, selectedMonth);
+ const {
+  chart,
+  calendar,
+  permissions,
+  loading,
+  errors,
+} = useDashboardData(period, selectedMonth);
 
   useEffect(() => {
     let active = true;
@@ -175,45 +174,7 @@ export default function DashboardPage() {
         />
       </section>
 
-      {!loading && mentors && (
-        <div className="rounded-xl border border-[#E2EBF8] bg-white p-4 shadow-sm">
-          <h2 className="text-sm font-bold text-[#17345F]">
-            Statistik Pendamping Hari Ini
-          </h2>
-
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="rounded-lg bg-[#F5F8FF] p-3">
-              <p className="text-xs text-slate-500">
-                Total Pendamping
-              </p>
-
-              <p className="mt-1 text-xl font-bold">
-                {mentors.totalMentors}
-              </p>
-            </div>
-
-            <div className="rounded-lg bg-[#F5F8FF] p-3">
-              <p className="text-xs text-slate-500">
-                Pendamping dengan Tugas Hari Ini
-              </p>
-
-              <p className="mt-1 text-xl font-bold">
-                {mentors.mentorsWithAssignmentsToday}
-              </p>
-            </div>
-
-            <div className="rounded-lg bg-[#F5F8FF] p-3">
-              <p className="text-xs text-slate-500">
-                Penugasan Hari Ini
-              </p>
-
-              <p className="mt-1 text-xl font-bold">
-                {mentors.totalAssignmentsToday}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+     
+</div>
   );
 }
