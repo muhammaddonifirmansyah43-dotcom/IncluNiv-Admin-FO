@@ -1,11 +1,9 @@
-
+﻿
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import {
-  getPendingPermissions,
-  mapPermissionsToPengajuan,
-} from "@/lib/permissions";
+import { useSearchParams } from "next/navigation";
+import { getPengajuanItems } from "@/lib/pengajuan-data";
 import type { Pengajuan } from "@/types/pengajuan";
 
 import PengajuanToolbar from "./PengajuanToolbar";
@@ -45,18 +43,26 @@ function isSameDay(first: Date, second: Date) {
 }
 
 export default function PengajuanList() {
-  const [search, setSearch] = useState("");
-  const [dateFilter, setDateFilter] =
-    useState<DateFilterValue>("hari_ini");
-  const [statusFilter, setStatusFilter] =
-    useState<StatusFilterValue>("semua");
+  const searchParams = useSearchParams();
+  const [search, setSearch] = useState(() => searchParams.get("q") ?? "");
+  const [dateFilter, setDateFilter] = useState<DateFilterValue>(() => {
+    const value = searchParams.get("tanggal");
+    return value === "semua" || value === "7_hari" || value === "bulan_ini" || value === "hari_ini" ? value : "hari_ini";
+  });
+  const [statusFilter, setStatusFilter] = useState<StatusFilterValue>(() => {
+    const value = searchParams.get("status");
+    return value === "dalam_proses" || value === "telah_disetujui" || value === "disetujui_tanpa_pengganti" ? value : "semua";
+  });
 
   const [items, setItems] = useState<Pengajuan[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Pagination
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(() => {
+    const value = Number(searchParams.get("page"));
+    return Number.isInteger(value) && value > 0 ? value : 1;
+  });
 
   useEffect(() => {
     let active = true;
@@ -66,11 +72,10 @@ export default function PengajuanList() {
         setLoading(true);
         setError(null);
 
-        const response = await getPendingPermissions();
-        const mappedItems = mapPermissionsToPengajuan(response.data);
+        const pengajuanItems = await getPengajuanItems();
 
         if (active) {
-          setItems(mappedItems);
+          setItems(pengajuanItems);
         }
       } catch (err) {
         if (active) {
@@ -195,6 +200,13 @@ export default function PengajuanList() {
     filtered.length
   );
 
+  const backQuery = new URLSearchParams({
+    q: search,
+    tanggal: dateFilter,
+    status: statusFilter,
+    page: String(currentPage),
+  }).toString();
+
   return (
     <div className="space-y-4">
       <PengajuanToolbar
@@ -220,6 +232,7 @@ export default function PengajuanList() {
             <PengajuanTable
               items={paginatedItems}
               startIndex={startIndex}
+              backQuery={backQuery}
             />
 
             <div className="flex flex-col gap-4 border-t border-[#EEF3FB] bg-[#f8fafc] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -308,3 +321,5 @@ export default function PengajuanList() {
     </div>
   );
 }
+
+

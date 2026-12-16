@@ -21,7 +21,7 @@ export interface PermissionMonitoringItem {
   reason: string;
   startAt: string;
   endAt: string;
-  status: "PENDING" | "APPROVED" | "REJECTED";
+  status: "PENDING" | "APPROVED";
   createdAt: string;
   mentor: {
     id: number;
@@ -161,20 +161,18 @@ function formatTime(value: string): string {
   );
 }
 
-function mapStatus(status: PermissionMonitoringItem["status"]): PengajuanStatus {
-  switch (status) {
-    case "APPROVED":
-      return "telah_disetujui";
-    case "REJECTED":
-      return "tidak_dipenuhi";
-    default:
-      return "dalam_proses";
-  }
+function mapStatus(
+  status: PermissionMonitoringItem["status"]
+): PengajuanStatus {
+  return status === "APPROVED"
+    ? "telah_disetujui"
+    : "dalam_proses";
 }
 
 export function mapPermissionToPengajuan(
   item: PermissionMonitoringItem
 ): Pengajuan {
+
   const start = new Date(item.startAt);
   const end = new Date(item.endAt);
 
@@ -219,5 +217,8 @@ export function mapPermissionToPengajuan(
 export function mapPermissionsToPengajuan(
   items: PermissionMonitoringItem[]
 ): Pengajuan[] {
-  return items.map(mapPermissionToPengajuan);
+  return items.flatMap((item) => {
+    const mapped = mapPermissionToPengajuan(item);
+    return mapped ? [mapped] : [];
+  });
 }

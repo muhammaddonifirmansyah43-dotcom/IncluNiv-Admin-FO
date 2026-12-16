@@ -214,7 +214,7 @@ export const notifications: NotificationItem[] = [
   },
   {
     id: "n10",
-    title: "Pengajuan Pendampingan Tidak Dapat Dipenuhi",
+    title: "Pengajuan Disetujui, Pengganti Tidak Ditemukan",
     description:
       "Tidak ada relawan kosong pada Senin 08.00 untuk mahasiswa Bayu Wicaksono. Admin dapat menjadwalkan secara manual.",
     icon: "calendar",

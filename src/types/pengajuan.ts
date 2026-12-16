@@ -1,7 +1,7 @@
-export type PengajuanStatus =
+﻿export type PengajuanStatus =
   | "dalam_proses"
   | "telah_disetujui"
-  | "tidak_dipenuhi";
+  | "disetujui_tanpa_pengganti";
 
 export type Pengajuan = {
   id: string;

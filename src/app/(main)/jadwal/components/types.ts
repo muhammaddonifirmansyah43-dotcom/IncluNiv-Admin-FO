@@ -1,13 +1,17 @@
-
 /* ---------- Tipe Frontend ---------- */
 
-export type StatusJadwal = "Selesai" | "Berlangsung" | "Akan datang";
+export type StatusJadwal =
+  | "Selesai"
+  | "Berlangsung"
+  | "Akan datang"
+  | "Belum Terpenuhi";
+
 export type FilterStatus = "Semua" | StatusJadwal;
 
 export interface Jadwal {
   id: number;
-  tanggal: string; // format YYYY-MM-DD
-  waktu: string; // contoh: "07:00 - 08:30"
+  tanggal: string;
+  waktu: string;
   mahasiswa: string;
   nimMahasiswa: string;
   pendamping: string;
@@ -22,13 +26,13 @@ export interface Jadwal {
 
 /* ---------- Tipe Respons API Backend ---------- */
 
-// Status asli yang dikirim backend Prisma.
 export type AssignmentStatusApi =
   | "PENDING"
   | "ACCEPTED"
   | "ONGOING"
   | "COMPLETED"
-  | "CANCELLED";
+  | "CANCELLED"
+  | "UNFULFILLED";
 
 export interface AssignmentMonitoring {
   id: number;
@@ -47,7 +51,7 @@ export interface AssignmentMonitoring {
     user: {
       fullName: string;
     };
-  };
+  } | null;
 }
 
 export interface AssignmentMonitoringResponse {
@@ -67,6 +71,7 @@ export const statusOptions: FilterStatus[] = [
   "Semua",
   "Berlangsung",
   "Akan datang",
+  "Belum Terpenuhi",
   "Selesai",
 ];
 
