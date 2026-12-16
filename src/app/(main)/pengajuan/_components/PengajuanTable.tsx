@@ -1,4 +1,4 @@
-
+﻿
 import Link from "next/link";
 import { Eye } from "lucide-react";
 import type { Pengajuan } from "@/types/pengajuan";
@@ -7,6 +7,7 @@ import StatusBadge from "./StatusBadge";
 type Props = {
   items: Pengajuan[];
   startIndex: number;
+  backQuery: string;
 };
 
 const th =
@@ -15,6 +16,7 @@ const th =
 export default function PengajuanTable({
   items,
   startIndex,
+  backQuery,
 }: Props) {
   return (
     <div className="w-full overflow-x-auto">
@@ -59,7 +61,7 @@ export default function PengajuanTable({
               <td className="px-5 py-4">
                 <div className="flex justify-center">
                   <Link
-                    href={"/pengajuan/" + item.id}
+                    href={"/pengajuan/" + item.id + (backQuery ? "?" + backQuery : "")}
                     aria-label={"Lihat detail pengajuan " + item.nama}
                     title="Lihat detail"
                     className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#e8f1ff] text-[#4385f5] transition hover:bg-[#dbe9ff] outline-none focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:ring-offset-2"
@@ -86,3 +88,5 @@ export default function PengajuanTable({
     </div>
   );
 }
+
+

@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { Eye, ChevronLeft, ChevronRight } from "lucide-react";
@@ -22,7 +22,6 @@ const th = "px-5 py-4 text-sm font-semibold text-[#17365f]";
 
 export default function RekapTable({
   data,
-  totalVolunteers,
   emptyMessage,
   currentPage,
   pageCount,

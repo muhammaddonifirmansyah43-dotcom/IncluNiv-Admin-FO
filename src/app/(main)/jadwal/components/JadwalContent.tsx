@@ -57,6 +57,7 @@ function mapAssignmentToJadwal(
     ACCEPTED: "Akan datang",
     ONGOING: "Berlangsung",
     COMPLETED: "Selesai",
+    UNFULFILLED: "Belum Terpenuhi",
   } as const;
 
   return {
@@ -65,8 +66,8 @@ function mapAssignmentToJadwal(
     waktu: `${formatWaktu(startDate)} - ${formatWaktu(endDate)}`,
     mahasiswa: assignment.student.user.fullName,
     nimMahasiswa: assignment.student.studentCode ?? "-",
-    pendamping: assignment.mentor.user.fullName,
-    nimPendamping: assignment.mentor.studentCode ?? "-",
+    pendamping: assignment.mentor?.user.fullName ?? "Tidak Ada Pendamping",
+    nimPendamping: assignment.mentor?.studentCode ?? "-",
     mataKuliah: "",
     lokasi: assignment.location ?? "Belum ditentukan",
     kelas: "",
@@ -80,7 +81,7 @@ export default function JadwalContent() {
   const [status, setStatus] = useState<FilterStatus>("Semua");
 
   // Tanggal tampilan awal mengikuti hari ini.
-  const [tanggal, setTanggal] = useState("");
+  const [tanggal, setTanggal] = useState(getTodayString);
 
   // Menandai apakah Admin memilih tanggal secara manual.
   const [tanggalDipilih, setTanggalDipilih] = useState(false);
@@ -90,11 +91,6 @@ export default function JadwalContent() {
   const [dataJadwal, setDataJadwal] = useState<Jadwal[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  // Mengatur tanggal awal sesuai tanggal lokal komputer Admin.
-  useEffect(() => {
-    setTanggal(getTodayString());
-  }, []);
 
   // Menerapkan tanggal yang dipilih melalui kalender.
   const handleTanggalApply = (value: string) => {
@@ -180,10 +176,20 @@ export default function JadwalContent() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const keyword = params.get("q");
+    const tanggalParam = params.get("tanggal");
 
     if (keyword) {
+      // URL query disinkronkan ke state saat halaman dibuka.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch(keyword);
       setGlobalSearch(true);
+    }
+
+    if (tanggalParam && /^\d{4}-\d{2}-\d{2}$/.test(tanggalParam)) {
+      // Mengikuti tanggal sesi dari halaman detail pengajuan.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setTanggal(tanggalParam);
+      setTanggalDipilih(true);
     }
   }, []);
 
@@ -198,7 +204,7 @@ export default function JadwalContent() {
 
     return dataJadwal
       .filter((item) => {
-        const sesuaiTanggal = globalSearch || item.tanggal === tanggal;
+        const sesuaiTanggal = item.tanggal === tanggal;
 
         const sesuaiSemester =
           globalSearch || dalamSemester(item.tanggal, semester);
@@ -275,7 +281,7 @@ export default function JadwalContent() {
         onTanggalApply={handleTanggalApply}
         onToday={handleToday}
         markedDates={markedDates}
-        isToday={!globalSearch && tanggal === getTodayString()}
+        isToday={tanggal === getTodayString()}
       />
 
       {filtered.length > 0 ? (
@@ -291,3 +297,13 @@ export default function JadwalContent() {
     </div>
   );
 }
+
+
+
+
+
+
+
+
+
+

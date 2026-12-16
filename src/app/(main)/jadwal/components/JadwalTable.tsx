@@ -15,6 +15,7 @@ const statusStyle: Record<StatusJadwal, string> = {
   Selesai: "border-emerald-200 bg-emerald-50 text-emerald-600",
   Berlangsung: "border-blue-200 bg-blue-50 text-blue-600",
   "Akan datang": "border-orange-200 bg-orange-50 text-orange-600",
+  "Belum Terpenuhi": "border-rose-200 bg-rose-50 text-rose-600",
 };
 
 function StatusBadge({ status }: { status: StatusJadwal }) {

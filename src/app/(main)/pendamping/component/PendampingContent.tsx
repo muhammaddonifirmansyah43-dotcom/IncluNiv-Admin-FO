@@ -1,4 +1,4 @@
-﻿
+
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -77,6 +77,7 @@ export default function PendampingContent() {
     const keyword = params.get("q");
 
     if (keyword) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSearch(keyword);
     }
   }, []);
@@ -91,6 +92,22 @@ export default function PendampingContent() {
     ],
     [items]
   );
+
+  // Handler pencarian dan filter.
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    setCurrentPage(1);
+  };
+
+  const handleFacultyChange = (value: string) => {
+    setFaculty(value);
+    setCurrentPage(1);
+  };
+
+  const handlePageSizeChange = (size: number) => {
+    setPageSize(size);
+    setCurrentPage(1);
+  };
 
   // Pencarian nama, NIM, dan fakultas.
   const filtered = useMemo(() => {
@@ -125,17 +142,8 @@ export default function PendampingContent() {
     Math.ceil(selectedTotal / rowsPerPage)
   );
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [search, faculty, pageSize]);
-
-  useEffect(() => {
-    if (currentPage > pageCount) {
-      setCurrentPage(pageCount);
-    }
-  }, [currentPage, pageCount]);
-
   const startIndex = (currentPage - 1) * rowsPerPage;
+
   const startItem =
     selectedTotal === 0 ? 0 : startIndex + 1;
 
@@ -169,6 +177,7 @@ export default function PendampingContent() {
         prev.filter((item) => item.userId !== target.userId)
       );
 
+      setCurrentPage(1);
       setTarget(null);
     } catch (err) {
       setActionError(
@@ -185,12 +194,12 @@ export default function PendampingContent() {
     <div className="space-y-6">
       <PendampingToolbar
         search={search}
-        onSearchChange={setSearch}
+        onSearchChange={handleSearchChange}
         faculty={faculty}
         facultyOptions={facultyOptions}
-        onFacultyChange={setFaculty}
+        onFacultyChange={handleFacultyChange}
         pageSize={pageSize}
-        onPageSizeChange={setPageSize}
+        onPageSizeChange={handlePageSizeChange}
       />
 
       {actionError && (

@@ -1,4 +1,4 @@
-
+﻿
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -14,7 +14,7 @@ type Props = {
 const options: { value: DateFilterValue; label: string }[] = [
   { value: "semua", label: "Semua tanggal" },
   { value: "hari_ini", label: "Hari ini" },
-  { value: "7_hari", label: "7 hari terakhir" },
+  { value: "7_hari", label: "Minggu ini" },
   { value: "bulan_ini", label: "Bulan ini" },
 ];
 

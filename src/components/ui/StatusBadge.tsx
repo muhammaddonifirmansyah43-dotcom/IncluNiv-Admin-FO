@@ -7,7 +7,6 @@ const statusStyles: Record<string, string> = {
   Disetujui: "bg-emerald-50 text-emerald-700",
   Menunggu: "bg-amber-50 text-amber-700",
   Diproses: "bg-blue-50 text-blue-700",
-  Ditolak: "bg-red-50 text-red-700",
   Aktif: "bg-emerald-50 text-emerald-700",
   Nonaktif: "bg-slate-100 text-slate-600",
 };

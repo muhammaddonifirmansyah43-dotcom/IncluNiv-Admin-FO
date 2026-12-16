@@ -29,7 +29,7 @@ export const chartData: Record<Period, ChartSeries> = {
 export const permissionRequests: PermissionRequest[] = [
   { name: "Agus Salim", detail: "Pendamping • Hari ini, 08:00", status: "Disetujui", tone: "green" },
   { name: "Putra Adi", detail: "Pendamping • Besok, 10:00", status: "Sedang Diproses", tone: "orange" },
-  { name: "Anjani Tri P.", detail: "Pendamping • 12 Okt 2026", status: "Tidak dapat dipenuhi", tone: "red" },
+  { name: "Anjani Tri P.", detail: "Pendamping • 12 Okt 2026", status: "Disetujui, pengganti tidak ditemukan", tone: "orange" },
 ];
 
 export const studentStats = [

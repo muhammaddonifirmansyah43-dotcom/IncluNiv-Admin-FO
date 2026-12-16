@@ -1,4 +1,4 @@
-import type { PengajuanStatus } from "@/types/pengajuan";
+﻿import type { PengajuanStatus } from "@/types/pengajuan";
 
 export const statusConfig: Record<
   PengajuanStatus,
@@ -18,18 +18,18 @@ export const statusConfig: Record<
     dot: "bg-amber-500",
   },
   telah_disetujui: {
-    label: "Telah disetujui",
+    label: "Disetujui",
     badge: "bg-emerald-100 text-emerald-700",
-    pillLabel: "Telah disetujui",
+    pillLabel: "Disetujui",
     pill: "border-emerald-200 bg-emerald-50 text-emerald-700",
     dot: "bg-emerald-500",
   },
-  tidak_dipenuhi: {
-    label: "Tidak dipenuhi",
-    badge: "bg-red-100 text-red-600",
-    pillLabel: "Tidak dipenuhi",
-    pill: "border-red-200 bg-red-50 text-red-600",
-    dot: "bg-red-500",
+  disetujui_tanpa_pengganti: {
+    label: "Disetujui, pengganti tidak ditemukan",
+    badge: "bg-orange-100 text-orange-700",
+    pillLabel: "Pengganti tidak ditemukan",
+    pill: "border-orange-200 bg-orange-50 text-orange-700",
+    dot: "bg-orange-500",
   },
 };
 
@@ -39,6 +39,9 @@ export const statusOptions: {
 }[] = [
   { value: "semua", label: "Semua" },
   { value: "dalam_proses", label: "Dalam proses" },
-  { value: "telah_disetujui", label: "Telah disetujui" },
-  { value: "tidak_dipenuhi", label: "Tidak dipenuhi" },
+  { value: "telah_disetujui", label: "Disetujui" },
+  {
+    value: "disetujui_tanpa_pengganti",
+    label: "Disetujui, pengganti tidak ditemukan",
+  },
 ];
