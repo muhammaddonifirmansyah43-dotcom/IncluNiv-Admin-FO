@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
-import { getAdminMentorDetail } from "@/lib/admin-data-api";
+import { getAdminMentorDetail, getAdminMentorSchedules } from "@/lib/admin-data-api";
 import type { AdminMentor } from "@/lib/admin-data-api";
 import type { PendampingDetail } from "@/types/pendamping";
 import BackLink from "./BackLink";
@@ -24,7 +24,33 @@ export default function PendampingDetailClient({ id }: Props) {
         setLoading(true);
         setError("");
 
-        const mentor: AdminMentor = await getAdminMentorDetail(Number(id));
+        const [mentor, schedules]: [AdminMentor, Awaited<ReturnType<typeof getAdminMentorSchedules>>] =
+          await Promise.all([
+            getAdminMentorDetail(Number(id)),
+            getAdminMentorSchedules(Number(id)),
+          ]);
+
+        const dayNames = ["", "Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
+
+        const groupedSchedules = new Map<number, {
+          hari: string;
+          courses: { nama: string; jam: string; ruang: string }[];
+        }>();
+
+        for (const schedule of schedules) {
+          if (!groupedSchedules.has(schedule.dayOfWeek)) {
+            groupedSchedules.set(schedule.dayOfWeek, {
+              hari: dayNames[schedule.dayOfWeek] ?? `Hari ${schedule.dayOfWeek}`,
+              courses: [],
+            });
+          }
+
+          groupedSchedules.get(schedule.dayOfWeek)!.courses.push({
+            nama: schedule.courseName,
+            jam: `${schedule.startTime} - ${schedule.endTime}`,
+            ruang: schedule.location ?? "-",
+          });
+        }
 
         const mappedData: PendampingDetail = {
           id: String(mentor.mentorId),
@@ -36,7 +62,7 @@ export default function PendampingDetailClient({ id }: Props) {
           whatsapp: mentor.phoneNumber ?? "-",
           keahlian: mentor.skills ?? "-",
           photoUrl: mentor.photoUrl ?? null,
-          jadwal: [],
+          jadwal: Array.from(groupedSchedules.values()),
         };
 
         if (isMounted) {
@@ -92,3 +118,4 @@ export default function PendampingDetailClient({ id }: Props) {
     </div>
   );
 }
+

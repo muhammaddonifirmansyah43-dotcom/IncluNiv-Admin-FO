@@ -1,4 +1,4 @@
-import { Clock, MapPin, BookOpen } from "lucide-react";
+﻿import { Clock, MapPin, BookOpen } from "lucide-react";
 import type { ScheduleDay as ScheduleDayType } from "@/types/pendamping";
 
 export default function ScheduleDay({ hari, courses }: ScheduleDayType) {
@@ -39,7 +39,7 @@ export default function ScheduleDay({ hari, courses }: ScheduleDayType) {
               <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#E6F0FF] px-2.5 py-1.5 text-xs font-bold text-[#2563EB]">
                   <BookOpen size={14} aria-hidden="true" />
-                  {course.sks} SKS
+                  {course.sks !== undefined ? `${course.sks} SKS` : "Jadwal Kuliah"}
                 </span>
 
                 <span className="inline-flex items-center gap-1.5 rounded-lg bg-blue-50 px-2.5 py-1.5 text-xs font-semibold text-[#2563EB]">
@@ -63,7 +63,7 @@ export default function ScheduleDay({ hari, courses }: ScheduleDayType) {
                 </div>
 
                 <p className="pl-[22px] text-xs text-slate-400">
-                  Dosen: {course.dosen}
+                  {course.dosen ? `Dosen: ${course.dosen}` : null}
                 </p>
               </div>
             </article>
@@ -73,3 +73,4 @@ export default function ScheduleDay({ hari, courses }: ScheduleDayType) {
     </section>
   );
 }
+
