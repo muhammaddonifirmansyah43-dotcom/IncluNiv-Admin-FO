@@ -8,10 +8,10 @@
 
 export type Course = {
   nama: string;
-  sks: number;
+  sks?: number;
   jam: string;
   ruang: string;
-  dosen: string;
+  dosen?: string;
 };
 
 export type ScheduleDay = {
@@ -27,3 +27,4 @@ export type PendampingDetail = Pendamping & {
   photoUrl: string | null;
   jadwal: ScheduleDay[];
 };
+

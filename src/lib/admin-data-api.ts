@@ -195,3 +195,21 @@ export async function deleteAdminMentor(userId: number) {
     method: "DELETE",
   });
 }
+
+// Struktur jadwal kuliah pendamping dari backend
+export type AdminMentorSchedule = {
+  id: number;
+  courseName: string;
+  dayOfWeek: number;
+  startTime: string;
+  endTime: string;
+  location: string | null;
+  createdAt: string;
+};
+
+// Mengambil jadwal kuliah pendamping untuk Admin
+export async function getAdminMentorSchedules(id: number) {
+  return adminRequest<AdminMentorSchedule[]>(
+    `/api/admin/mentors/${id}/schedules`
+  );
+}
