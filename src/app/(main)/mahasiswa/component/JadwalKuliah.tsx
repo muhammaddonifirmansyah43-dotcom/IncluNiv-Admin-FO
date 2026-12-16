@@ -1,48 +1,89 @@
 ﻿
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 
 import JadwalHari from "./JadwalHari";
-import {
-  DEFAULT_SEMESTER,
-  jadwalPerSemester,
-  semesterOptions,
-} from "./types";
+import type { JadwalHari as JadwalHariType } from "./types";
+import { getAdminStudentSchedules } from "../../../../lib/admin-data-api";
 
-export default function JadwalKuliah() {
-  const [semester, setSemester] = useState(DEFAULT_SEMESTER);
-  const [semesterOpen, setSemesterOpen] = useState(false);
-  const semesterDropdownRef = useRef<HTMLDivElement>(null);
+type Props = {
+  studentId: number;
+};
 
-  const jadwal = jadwalPerSemester[semester] ?? [];
-  const selectedSemester = semesterOptions.find(
-    (option) => option.value === semester
-  );
-  const label = selectedSemester?.label ?? "";
+const namaHari = [
+  "Minggu",
+  "Senin",
+  "Selasa",
+  "Rabu",
+  "Kamis",
+  "Jumat",
+  "Sabtu",
+];
+
+export default function JadwalKuliah({ studentId }: Props) {
+  const [jadwal, setJadwal] = useState<JadwalHariType[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let isMounted = true;
+
+    async function fetchJadwal() {
+      try {
+        setLoading(true);
+        setError("");
+
+        const data = await getAdminStudentSchedules(studentId);
+
+        const kelompokHari = namaHari.map((hari, index) => ({
+          hari,
+          matkul: data
+            .filter((item) => item.dayOfWeek === index)
+            .map((item) => ({
+              sks: "",
+              jam: `${item.startTime} - ${item.endTime}`,
+              nama: item.courseName,
+              lokasi: item.location ?? "Lokasi belum tersedia",
+              gedung: "",
+            })),
+        }));
+
+        if (isMounted) {
+          setJadwal(kelompokHari.filter((hari) => hari.matkul.length > 0));
+        }
+      } catch (err) {
+        if (isMounted) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Gagal mengambil jadwal perkuliahan."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    if (Number.isInteger(studentId) && studentId > 0) {
+      fetchJadwal();
+    } else {
+      setError("ID mahasiswa tidak valid.");
+      setLoading(false);
+    }
+
+    return () => {
+      isMounted = false;
+    };
+  }, [studentId]);
 
   const totalMatkul = jadwal.reduce(
     (total, hari) => total + hari.matkul.length,
     0
   );
-
-  useEffect(() => {
-    function handleClickOutside(event: MouseEvent) {
-      if (
-        semesterDropdownRef.current &&
-        !semesterDropdownRef.current.contains(event.target as Node)
-      ) {
-        setSemesterOpen(false);
-      }
-    }
-
-    document.addEventListener("mousedown", handleClickOutside);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, []);
 
   return (
     <section className="rounded-2xl border border-[#DCE6F2] bg-white p-5 shadow-sm sm:p-6">
@@ -58,70 +99,21 @@ export default function JadwalKuliah() {
               Jadwal Perkuliahan
             </h3>
             <p className="mt-1 text-xs text-slate-500">
-              Daftar mata kuliah mahasiswa pada {label}
+              Daftar mata kuliah mahasiswa
             </p>
           </div>
         </div>
 
-        {/* Dropdown Semester */}
-        <div
-          ref={semesterDropdownRef}
-          className="relative w-full sm:w-72"
-        >
-          <button
-            type="button"
-            aria-label="Pilih semester"
-            aria-haspopup="listbox"
-            aria-expanded={semesterOpen}
-            onClick={() => setSemesterOpen((previous) => !previous)}
-            className={`flex w-full items-center justify-between rounded-xl border bg-white px-4 py-3 text-sm font-medium text-[#17345F] outline-none transition ${
-              semesterOpen
-                ? "border-[#3B82F6] ring-2 ring-blue-100"
-                : "border-[#DCE6F2] hover:border-[#93B4E5]"
-            }`}
-          >
-            <span>{label || "Pilih semester"}</span>
-
+        {/* Informasi sumber data */}
+        <div className="relative w-full sm:w-72">
+          <div className="flex w-full items-center justify-between rounded-xl border border-[#DCE6F2] bg-white px-4 py-3 text-sm font-medium text-[#17345F]">
+            <span>Jadwal tersimpan</span>
             <ChevronDown
               size={17}
-              className={`shrink-0 text-[#64748B] transition-transform ${
-                semesterOpen ? "rotate-180" : ""
-              }`}
+              className="shrink-0 text-[#64748B]"
               aria-hidden="true"
             />
-          </button>
-
-          {semesterOpen && (
-            <div
-              role="listbox"
-              aria-label="Pilihan semester"
-              className="absolute left-0 top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-[#DCE6F2] bg-white p-1.5 shadow-[0_8px_24px_rgba(31,71,130,0.12)]"
-            >
-              {semesterOptions.map((option) => {
-                const isSelected = semester === option.value;
-
-                return (
-                  <button
-                    key={option.value}
-                    type="button"
-                    role="option"
-                    aria-selected={isSelected}
-                    onClick={() => {
-                      setSemester(option.value);
-                      setSemesterOpen(false);
-                    }}
-                    className={`flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-left text-sm transition ${
-                      isSelected
-                        ? "bg-[#E6F0FF] font-semibold text-[#17345F]"
-                        : "text-[#334155] hover:bg-[#F1F5FB]"
-                    }`}
-                  >
-                    <span>{option.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+          </div>
         </div>
       </div>
 
@@ -137,7 +129,20 @@ export default function JadwalKuliah() {
       </div>
 
       {/* Daftar Jadwal */}
-      {jadwal.length === 0 ? (
+      {loading ? (
+        <div className="rounded-xl border border-dashed border-[#DCE6F2] bg-[#FAFBFD] px-4 py-12 text-center">
+          <p className="text-sm font-medium text-slate-500">
+            Memuat jadwal perkuliahan...
+          </p>
+        </div>
+      ) : error ? (
+        <div className="rounded-xl border border-dashed border-red-200 bg-red-50 px-4 py-12 text-center">
+          <p className="text-sm font-semibold text-red-600">
+            Gagal memuat jadwal
+          </p>
+          <p className="mt-1 text-xs text-red-500">{error}</p>
+        </div>
+      ) : jadwal.length === 0 ? (
         <div className="rounded-xl border border-dashed border-[#DCE6F2] bg-[#FAFBFD] px-4 py-12 text-center">
           <CalendarDays
             size={30}
@@ -147,7 +152,7 @@ export default function JadwalKuliah() {
             Belum ada jadwal perkuliahan
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Belum tersedia jadwal untuk {label}.
+            Belum tersedia jadwal untuk mahasiswa ini.
           </p>
         </div>
       ) : (
@@ -160,5 +165,3 @@ export default function JadwalKuliah() {
     </section>
   );
 }
-
-

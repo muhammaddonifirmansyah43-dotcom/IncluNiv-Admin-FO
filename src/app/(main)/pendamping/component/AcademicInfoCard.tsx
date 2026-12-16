@@ -27,10 +27,9 @@ export default function AcademicInfoCard({ data }: { data: PendampingDetail }) {
           <InfoField label="Nomor Induk Mahasiswa">{data.nim}</InfoField>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2">
-          <InfoField label="Program Studi">{data.prodi}</InfoField>
-          <InfoField label="Fakultas">{data.fakultas}</InfoField>
-        </div>
+        <InfoField label="Fakultas / Program Studi">
+          {data.fakultas || "-"}
+        </InfoField>
 
         <ContactCard email={data.email} whatsapp={data.whatsapp} />
       </div>

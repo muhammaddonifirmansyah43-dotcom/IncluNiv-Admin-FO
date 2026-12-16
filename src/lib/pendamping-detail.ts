@@ -1,4 +1,4 @@
-import { pendampingList } from "@/lib/pendamping-data";
+﻿import { pendampingList } from "@/lib/pendamping-data";
 import type { PendampingDetail, ScheduleDay } from "@/types/pendamping";
 
 const defaultSchedule: ScheduleDay[] = [
@@ -47,6 +47,7 @@ export function getPendampingDetail(id: string): PendampingDetail | null {
 
   return {
     ...base,
+    photoUrl: null,
     prodi: "Teknologi Informasi",
     email: `${base.nama.toLowerCase().replace(/\s+/g, "")}@student.univ.ac.id`,
     whatsapp: "+62 812-0000-0000",
@@ -56,3 +57,4 @@ export function getPendampingDetail(id: string): PendampingDetail | null {
     ...overrides[id],
   };
 }
+
